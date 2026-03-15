@@ -1,0 +1,39 @@
+# Data (large files)
+/data/
+outputs/
+activations/
+*.npy
+*.npz
+*.safetensors
+*.pt
+*.bin
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Environment
+.env
+.venv/
+venv/
+
+# IDE
+.vscode/
+.idea/
+.claude/
+*.swp
+*.swo
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# wandb
+wandb/

@@ -1,0 +1,17 @@
+model:
+  name: cyankiwi/Qwen3-Omni-30B-A3B-Instruct-AWQ-4bit
+  dtype: bfloat16
+  device_map: auto
+  attn_implementation: sdpa
+  quantization: null
+
+extraction:
+  target_layers: [8, 18, 32, 44]
+  output_hidden_states: true
+  save_format: safetensors
+
+runtime:
+  num_workers: 4
+  pin_memory: true
+  resume_from: null
+  checkpoint_every: 100

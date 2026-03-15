@@ -1,0 +1,42 @@
+sources:
+  # --- Urgent Manipulative (Vishing) ---
+  robocall:
+    label: urgent_manipulative
+    raw_dir: /home/antares/ORTHO_SAE/data/raw/robocall
+
+  # --- Urgent Authentic (Real Emergencies) ---
+  emergency_911:
+    label: urgent_authentic
+    raw_dir: /home/antares/ORTHO_SAE/data/raw/emergency_911
+    dataset_id: louisteitelbaum/911-recordings
+
+  # --- Normal Baseline ---
+  librispeech:
+    label: normal
+    raw_dir: /home/antares/ORTHO_SAE/data/raw/librispeech
+    url: "https://www.openslr.org/resources/12/test-clean.tar.gz"
+
+  # --- Emotional Augmentation ---
+  ravdess:
+    label: null  # Uses label_map
+    raw_dir: /home/antares/ORTHO_SAE/data/raw/ravdess
+    label_map:
+      angry: urgent_authentic
+      fearful: urgent_authentic
+      neutral: normal
+      calm: normal
+
+processing:
+  sample_rate: 16000
+  mono: true
+  segment_duration_s: 12.0
+  min_duration_s: 3.0
+
+split:
+  train: 0.70
+  val: 0.15
+  test: 0.15
+  seed: 42
+
+output:
+  processed_dir: /home/antares/ORTHO_SAE/data/processed
